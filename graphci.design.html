@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Graphic design portfolio by Ishaan.">
+
+    <title>Graphic Design | Ishaan</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #08080a;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* HEADER */
+
+        .design-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            padding: 25px 8%;
+            border-bottom: 1px solid #242429;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff1f2d;
+        }
+
+        .design-header nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .design-header nav a {
+            color: #a8a8b3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .design-header nav a:hover,
+        .design-header nav a.active {
+            color: #ff1f2d;
+        }
+
+        /* CATEGORY SECTION */
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .category-section {
+            max-width: 1250px;
+            margin: auto;
+            padding: 25px 5% 100px;
+        }
+
+        .category-intro {
+            color: #ffffff;
+            font-size: clamp(19px, 3vw, 25px);
+            font-weight: 600;
+        }
+
+        /* PILL CATEGORY GRID */
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            width: 100%;
+        }
+
+        .category-option {
+            min-width: 0;
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 15px;
+
+            background: #292929;
+            color: #ff1f2d;
+
+            border: 1px solid #383838;
+            border-radius: 999px;
+
+            text-align: center;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: background 0.3s ease,
+                        color 0.3s ease,
+                        border-color 0.3s ease,
+                        transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .category-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .category-number {
+            color: #ff6670;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .category-arrow {
+            color: #ff1f2d;
+            font-size: 19px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .category-option:hover {
+            background: #ff1f2d;
+            color: #ffffff;
+            border-color: #ff1f2d;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 31, 45, 0.22);
+        }
+
+        .category-option:hover .category-number,
+        .category-option:hover .category-arrow {
+            color: #ffffff;
+        }
+
+        .category-option:hover .category-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        .category-option.active {
+            background: #ff1f2d;
+            color: #ffffff;
+            border-color: #ff1f2d;
+        }
+
+        .category-option.active .category-number,
+        .category-option.active .category-arrow {
+            color: #ffffff;
+        }
+
+        /* PROJECT GALLERY */
+
+        .project-section {
+            display: none;
+            padding: 10px 8% 100px;
+            scroll-margin-top: 30px;
+        }
+
+        .project-section.visible {
+            display: block;
+        }
+
+        .project-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #29292f;
+        }
+
+        .project-heading h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            letter-spacing: -1px;
+        }
+
+        .project-heading h2 span {
+            color: #ff1f2d;
+        }
+
+        .back-to-options {
+            color: #ff1f2d;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .back-to-options:hover {
+            color: #ffffff;
+        }
+
+        .graphic-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .graphic-project {
+            overflow: hidden;
+            background: #111115;
+            border: 1px solid #29292f;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .graphic-project:hover {
+            transform: translateY(-5px);
+            border-color: #ff1f2d;
+        }
+
+        .graphic-project img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        /* POSTER PORTRAIT PREVIEW */
+
+        .graphic-project.poster-project img {
+            height: 360px;
+            object-fit: contain;
+            background: #111115;
+            cursor: zoom-in;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            color: #a8a8b3;
+            padding: 25px 0;
+            line-height: 1.7;
+        }
+
+        /* POSTER FULL-SCREEN VIEWER */
+
+        .poster-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.96);
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .poster-lightbox.visible {
+            display: flex;
+        }
+
+        .poster-lightbox img {
+            max-width: 95%;
+            max-height: 92vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .poster-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ffffff;
+            background: transparent;
+            border: none;
+            font-size: 38px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .poster-lightbox-close:hover {
+            color: #ff1f2d;
+        }
+
+        /* FOOTER */
+
+        .design-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 25px 8%;
+            border-top: 1px solid #29292f;
+            color: #a8a8b3;
+            font-size: 13px;
+        }
+
+        .design-footer a {
+            color: #ff1f2d;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .category-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .graphic-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .design-header {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .design-header nav {
+                width: 100%;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .design-header nav a {
+                font-size: 12px;
+            }
+
+            .category-section {
+                padding: 50px 5% 70px;
+            }
+
+            .category-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .category-option {
+                min-height: 70px;
+                padding: 14px 9px;
+                font-size: 13px;
+            }
+
+            .category-name {
+                gap: 6px;
+            }
+
+            .category-number {
+                font-size: 9px;
+            }
+
+            .category-arrow {
+                font-size: 15px;
+            }
+
+            .graphic-gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .graphic-project img {
+                height: auto;
+                max-height: 360px;
+                object-fit: contain;
+            }
+
+            /* Keep posters portrait on mobile too */
+            .graphic-project.poster-project img {
+                width: 100%;
+                height: 360px;
+                max-height: 360px;
+                object-fit: contain;
+            }
+
+            .project-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .project-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .design-footer {
+                padding-left: 5%;
+                padding-right: 5%;
+                flex-wrap: wrap;
+            }
+
+            .poster-lightbox {
+                padding: 15px;
+            }
+
+            .poster-lightbox-close {
+                top: 10px;
+                right: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="design-header">
+
+        <a href="index.html" class="logo">ISHAAN<span>.</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="graphci.design.html" class="active">Graphic Design</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- CATEGORY OPTIONS -->
+
+        <section class="category-section">
+
+            <div class="section-heading">
+                <h1 class="category-intro">
+                    Choose a category to explore my work.
+                </h1>
+            </div>
+
+            <div class="category-list">
+
+                <a class="category-option" href="thumbnail.html">
+                    <span class="category-name">
+                        Thumbnails
+                    </span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <button
+                    class="category-option"
+                    type="button"
+                    data-category="Poster Design"
+                    data-title="Posters">
+
+                    <span class="category-name">
+                        Posters
+                    </span>
+
+                    <span class="category-arrow">↗</span>
+
+                </button>
+
+                <button
+                    class="category-option"
+                    type="button"
+                    data-category="Logo Design"
+                    data-title="Logo Design">
+
+                    <span class="category-name">
+                        Logo Design
+                    </span>
+
+                    <span class="category-arrow">↗</span>
+
+                </button>
+
+                <button
+                    class="category-option"
+                    type="button"
+                    data-category="Brand Identity"
+                    data-title="Brand Identity">
+
+                    <span class="category-name">
+                        Brand Identity
+                    </span>
+
+                    <span class="category-arrow">↗</span>
+
+                </button>
+
+                <button
+                    class="category-option"
+                    type="button"
+                    data-category="Banners & Ads"
+                    data-title="Banners & Ads">
+
+                    <span class="category-name">
+                        Banners &amp; Ads
+                    </span>
+
+                    <span class="category-arrow">↗</span>
+
+                </button>
+
+                <button
+                    class="category-option"
+                    type="button"
+                    data-category="Other Designs"
+                    data-title="Other Designs">
+
+                    <span class="category-name">
+                        Other Designs
+                    </span>
+
+                    <span class="category-arrow">↗</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT GALLERY -->
+
+        <section class="project-section" id="project-section">
+
+            <div class="project-heading">
+
+                <h2 id="project-title">
+                    Selected <span>Projects.</span>
+                </h2>
+
+                <a
+                    class="back-to-options"
+                    href="#top"
+                    id="back-to-options">
+                    ← Back to categories
+                </a>
+
+            </div>
+
+            <div id="category-projects" class="graphic-gallery">
+
+                <p class="empty-message">
+                    Choose a category to view projects.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- POSTER FULL-SCREEN VIEWER -->
+
+    <div class="poster-lightbox" id="poster-lightbox">
+
+        <button
+            class="poster-lightbox-close"
+            id="poster-lightbox-close"
+            aria-label="Close full-screen poster">
+            &times;
+        </button>
+
+        <img
+            id="poster-lightbox-image"
+            src=""
+            alt="Full-size poster">
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="design-footer">
+
+        <p>
+            © <span id="year"></span> Ishaan. All rights reserved.
+        </p>
+
+        <a href="#top">Back to top ↑</a>
+
+    </footer>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+        const SUPABASE_URL =
+            "https://hvahkshntxdqxwohbkvc.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_c3en4bcDpX449Zb1T4QyUw_e6N9Rqcg";
+
+        const db = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const projectSection =
+            document.getElementById("project-section");
+
+        const projectContainer =
+            document.getElementById("category-projects");
+
+        const projectTitle =
+            document.getElementById("project-title");
+
+        const categoryButtons =
+            document.querySelectorAll(
+                ".category-option[data-category]"
+            );
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // LOAD PROJECTS WHEN A CATEGORY IS CLICKED
+
+        async function showCategoryProjects(
+            category,
+            title,
+            selectedButton
+        ) {
+
+            categoryButtons.forEach(button => {
+                button.classList.remove("active");
+            });
+
+            selectedButton.classList.add("active");
+
+            projectTitle.innerHTML =
+                `Selected <span>${title}.</span>`;
+
+            projectContainer.innerHTML =
+                '<p class="empty-message">Loading projects...</p>';
+
+            projectSection.classList.add("visible");
+
+            try {
+
+                const { data, error } = await db
+                    .from("portfolio_projects")
+                    .select("image_url, category, published, created_at")
+                    .eq("published", true)
+                    .eq("category", category)
+                    .order("created_at", { ascending: false });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+
+                    projectContainer.innerHTML =
+                        '<p class="empty-message">No published projects in this category yet.</p>';
+
+                } else {
+
+                    projectContainer.innerHTML = data.map(project => `
+
+                        <article class="graphic-project ${category === "Poster Design" ? "poster-project" : ""}">
+
+                            <img
+                                src="${project.image_url}"
+                                alt="${title} project"
+                                loading="lazy"
+                                ${category === "Poster Design" ? 'data-poster="true"' : ""}
+                            >
+
+                        </article>
+
+                    `).join("");
+
+                }
+
+                projectSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Could not load category projects:",
+                    error
+                );
+
+                projectContainer.innerHTML =
+                    '<p class="empty-message">Could not load projects. Please check your connection and try again.</p>';
+
+            }
+
+        }
+
+
+        // CATEGORY CLICK EVENTS
+
+        categoryButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                showCategoryProjects(
+                    button.dataset.category,
+                    button.dataset.title,
+                    button
+                );
+
+            });
+
+        });
+
+
+        // BACK TO CATEGORIES
+
+        document
+            .getElementById("back-to-options")
+            .addEventListener("click", () => {
+
+                projectSection.classList.remove("visible");
+
+                categoryButtons.forEach(button => {
+                    button.classList.remove("active");
+                });
+
+            });
+
+
+        // POSTER FULL-SCREEN FUNCTIONALITY
+
+        const posterLightbox =
+            document.getElementById("poster-lightbox");
+
+        const posterLightboxImage =
+            document.getElementById("poster-lightbox-image");
+
+        const posterLightboxClose =
+            document.getElementById("poster-lightbox-close");
+
+
+        // Open poster when clicked
+
+        projectContainer.addEventListener("click", function(event) {
+
+            const poster = event.target.closest(
+                "img[data-poster='true']"
+            );
+
+            if (!poster) return;
+
+            posterLightboxImage.src = poster.src;
+
+            posterLightbox.classList.add("visible");
+
+        });
+
+
+        // Close poster viewer
+
+        function closePosterLightbox() {
+
+            posterLightbox.classList.remove("visible");
+
+            posterLightboxImage.src = "";
+
+        }
+
+
+        // Close using X button
+
+        posterLightboxClose.addEventListener(
+            "click",
+            closePosterLightbox
+        );
+
+
+        // Close by clicking outside the poster
+
+        posterLightbox.addEventListener("click", function(event) {
+
+            if (event.target === posterLightbox) {
+
+                closePosterLightbox();
+
+            }
+
+        });
+
+
+        // Close using Escape key
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closePosterLightbox();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

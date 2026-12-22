@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishaan | Portfolio Admin</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+  
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #08080a;
+    --panel: #131316;
+    --panel-light: #1b1b20;
+    --red: #ff1f2d;
+    --text: #ffffff;
+    --muted: #a8a8b3;
+    --border: #292930;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top left, rgba(255,31,45,.12), transparent 45%),
+        radial-gradient(ellipse at bottom right, rgba(255,31,45,.08), transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h1, h2 {
+    color: var(--text);
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+h1::after {
+    content: ".";
+    color: var(--red);
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.panel {
+    background: var(--panel);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #35353d;
+    border-radius: 8px;
+    background: #0d0d10;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255,31,45,.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #777780;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    font-size: 14px;
+    color: #e5e5e8;
+}
+
+button {
+    padding: 12px 20px;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    background: var(--red);
+    color: white;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+button:hover {
+    background: #d91523;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button.secondary {
+    background: #24242a;
+    border-color: #44444c;
+}
+
+button.secondary:hover {
+    background: #33333b;
+}
+
+button.danger {
+    background: #171719;
+    border-color: var(--red);
+    color: #ff5360;
+}
+
+button.danger:hover {
+    background: var(--red);
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+.project {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+}
+
+.project img {
+    width: 110px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.project-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-info strong {
+    color: white;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status {
+    color: #ff5360;
+    font-size: 13px;
+}
+
+#loginMessage,
+#formMessage {
+    color: var(--red);
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 20px 14px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .project {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .project img {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Ishaan's Studio</h1>
+  <p>Your private portfolio management dashboard.</p>
+
+  <!-- LOGIN -->
+  <section id="loginPanel" class="panel">
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="Your email">
+
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="Your password">
+
+      <button type="submit">Log in</button>
+    </form>
+
+    <p id="loginMessage"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="panel">
+      <h2>Welcome!</h2>
+      <p>Manage your portfolio projects here.</p>
+      <button id="logoutBtn" class="secondary">Log out</button>
+    </div>
+
+    <!-- ADD / EDIT PROJECT -->
+    <div class="panel">
+
+      <h2 id="formHeading">Add a New Project</h2>
+
+      <form id="projectForm">
+
+        <label>Project title</label>
+        <input id="title" required placeholder="e.g. Brand Identity Design">
+
+        <label>Description</label>
+        <textarea id="description"
+          placeholder="Tell visitors about your project"></textarea>
+
+        <label>Category</label>
+        <select id="category" required>
+          <option value="Thumbnails">Thumbnails</option>
+          <option value="Graphic Design">Graphic Design</option>
+          <option value="Branding">Branding</option>
+          <option value="Social Media">Social Media</option>
+          <option value="Poster Design">Posters</option>
+          <option value="Editorial">Editorial</option>
+          <option value="Illustration">Illustration</option>
+          <option value="Long Video">Long Video</option>
+          <option value="Short Video">Short Video</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Project image (for design projects)</label>
+        <input
+          id="image"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+        >
+        <p class="file-note">PNG, JPG or WebP. Maximum 5 MB.</p>
+
+        <label>Project video (for video projects)</label>
+        <input
+          id="video"
+          type="file"
+          accept="video/mp4,video/webm,video/quicktime"
+        >
+        <p class="file-note">MP4, WebM or MOV. Maximum 100 MB.</p>
+
+        <label>
+          <input
+            id="published"
+            type="checkbox"
+            checked
+            style="display:inline;width:auto;margin:0 8px 0 0"
+          >
+          Publish this project publicly
+        </label>
+
+        <p id="fileNote" class="status">
+          Select an image for a design or a video for a video project.
+        </p>
+
+        <button type="submit" id="saveBtn">Save Project</button>
+
+        <button
+          type="button"
+          id="cancelBtn"
+          class="secondary hidden"
+        >
+          Cancel Editing
+        </button>
+
+      </form>
+
+      <p id="formMessage"></p>
+    </div>
+
+    <!-- PROJECT LIST -->
+    <div class="panel">
+      <h2>Your Projects</h2>
+      <div id="projectList">Loading projects...</div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+  // SUPABASE DETAILS
+  const SUPABASE_URL =
+    "https://hvahkshntxdqxwohbkvc.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_c3en4bcDpX449Zb1T4QyUw_e6N9Rqcg";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const $ = id => document.getElementById(id);
+
+  let editingId = null;
+  let currentImage = null;
+  let currentVideo = null;
+
+  // PRESENCE SYSTEM
+  const PRESENCE_ID = "garv";
+  const ACTIVE_WINDOW_MS = 5 * 60 * 1000;
+  const HEARTBEAT_MS = 30 * 1000;
+
+  let lastActivityAt = Date.now();
+  let heartbeatTimer = null;
+  let markedOffline = false;
+
+  ["mousemove", "keydown", "click", "scroll", "touchstart"]
+    .forEach(type => {
+      window.addEventListener(type, () => {
+        lastActivityAt = Date.now();
+        markedOffline = false;
+      }, { passive: true });
+    });
+
+  async function setPresence(isOnline) {
+    const { error } = await db
+      .from("portfolio_presence")
+      .upsert({
+        id: PRESENCE_ID,
+        is_online: isOnline,
+        last_seen: new Date().toISOString()
+      }, { onConflict: "id" });
+
+    if (error) {
+      console.warn("Presence update failed:", error.message);
+    } else {
+      markedOffline = !isOnline;
+    }
+  }
+
+  function stopPresenceHeartbeat() {
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+
+  function startPresenceHeartbeat() {
+    stopPresenceHeartbeat();
+
+    lastActivityAt = Date.now();
+    markedOffline = false;
+
+    setPresence(true);
+
+    heartbeatTimer = setInterval(async () => {
+      const active =
+        !document.hidden &&
+        (Date.now() - lastActivityAt < ACTIVE_WINDOW_MS);
+
+      if (active) {
+        markedOffline = false;
+        await setPresence(true);
+      } else if (!markedOffline) {
+        await setPresence(false);
+      }
+    }, HEARTBEAT_MS);
+  }
+
+  function message(id, text) {
+    $(id).textContent = text;
+  }
+
+  // ADMIN AUTHENTICATION
+  async function checkAdmin() {
+    const { data: { session } } = await db.auth.getSession();
+
+    if (!session) {
+      stopPresenceHeartbeat();
+      setPresence(false);
+
+      $("loginPanel").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+      return;
+    }
+
+    const { data, error } = await db.rpc("is_portfolio_admin");
+
+    if (error || data !== true) {
+      stopPresenceHeartbeat();
+      setPresence(false);
+
+      await db.auth.signOut();
+
+      $("loginPanel").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+
+      message(
+        "loginMessage",
+        "This account is not authorized as an admin."
+      );
+
+      return;
+    }
+
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    startPresenceHeartbeat();
+    await loadProjects();
+  }
+
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    message("loginMessage", "Logging in...");
+
+    const { error } = await db.auth.signInWithPassword({
+      email: $("email").value,
+      password: $("password").value
+    });
+
+    if (error) {
+      message("loginMessage", error.message);
+      return;
+    }
+
+    message("loginMessage", "");
+    await checkAdmin();
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    stopPresenceHeartbeat();
+    await setPresence(false);
+    await db.auth.signOut();
+    location.reload();
+  });
+
+  // LOAD PROJECTS
+  async function loadProjects() {
+    $("projectList").textContent = "Loading...";
+
+    const { data, error } = await db
+      .from("portfolio_projects")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      $("projectList").textContent = error.message;
+      return;
+    }
+
+    $("projectList").innerHTML = "";
+
+    if (!data.length) {
+      $("projectList").textContent =
+        "No projects yet. Add your first project!";
+      return;
+    }
+
+    data.forEach(project => {
+      const item = document.createElement("div");
+      item.className = "project";
+
+      // Show a video preview for video projects.
+      // Otherwise show the project image.
+      let preview;
+
+      if (project.video_url) {
+        preview = document.createElement("video");
+        preview.src = project.video_url;
+        preview.muted = true;
+        preview.playsInline = true;
+        preview.preload = "metadata";
+        preview.controls = true;
+      } else {
+        preview = document.createElement("img");
+        preview.src = project.image_url || "";
+        preview.alt = project.title || "Project image";
+      }
+
+      const info = document.createElement("div");
+      info.className = "project-info";
+
+      const title = document.createElement("strong");
+      title.textContent = project.title;
+
+      const category = document.createElement("p");
+      category.textContent = project.category || "";
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = project.published
+        ? "Published"
+        : "Unpublished";
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.addEventListener("click", () => editProject(project));
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.className = "danger";
+      remove.addEventListener("click", () => deleteProject(project.id));
+
+      info.append(
+        title,
+        category,
+        status,
+        document.createElement("br"),
+        edit,
+        remove
+      );
+
+      item.append(preview, info);
+      $("projectList").append(item);
+    });
+  }
+
+  // EDIT PROJECT
+  function editProject(project) {
+    editingId = project.id;
+
+    currentImage = project.image_url || null;
+    currentVideo = project.video_url || null;
+
+    $("title").value = project.title || "";
+    $("description").value = project.description || "";
+    $("category").value = project.category || "Other";
+    $("published").checked = project.published;
+
+    $("image").value = "";
+    $("video").value = "";
+
+    $("fileNote").textContent =
+      "Leave the relevant file empty to keep its existing upload.";
+
+    $("formHeading").textContent = "Edit Project";
+    $("saveBtn").textContent = "Update Project";
+    $("cancelBtn").classList.remove("hidden");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // RESET FORM
+  function resetForm() {
+    editingId = null;
+    currentImage = null;
+    currentVideo = null;
+
+    $("projectForm").reset();
+
+    $("formHeading").textContent = "Add a New Project";
+    $("saveBtn").textContent = "Save Project";
+    $("cancelBtn").classList.add("hidden");
+
+    $("fileNote").textContent =
+      "Select an image for a design or a video for a video project.";
+  }
+
+  $("cancelBtn").addEventListener("click", resetForm);
+
+  // UPLOAD IMAGE
+  async function uploadImage(file) {
+    const allowedTypes = [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      throw new Error("Please select a PNG, JPG or WebP image.");
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error("Image must be smaller than 5 MB.");
+    }
+
+    const path = crypto.randomUUID() + "-" +
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const { error } = await db.storage
+      .from("portfolio-images")
+      .upload(path, file, { upsert: false });
+
+    if (error) throw error;
+
+    const { data } = db.storage
+      .from("portfolio-images")
+      .getPublicUrl(path);
+
+    return data.publicUrl;
+  }
+
+  // UPLOAD VIDEO
+  async function uploadVideo(file) {
+    const allowedTypes = [
+      "video/mp4",
+      "video/webm",
+      "video/quicktime"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      throw new Error("Please select an MP4, WebM or MOV video.");
+    }
+
+    if (file.size > 100 * 1024 * 1024) {
+      throw new Error("Video must be smaller than 100 MB.");
+    }
+
+    const path = crypto.randomUUID() + "-" +
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const { error } = await db.storage
+      .from("portfolio-videos")
+      .upload(path, file, {
+        upsert: false,
+        contentType: file.type
+      });
+
+    if (error) throw error;
+
+    const { data } = db.storage
+      .from("portfolio-videos")
+      .getPublicUrl(path);
+
+    return data.publicUrl;
+  }
+
+  // SAVE PROJECT
+  $("projectForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    $("saveBtn").disabled = true;
+    message("formMessage", "Saving project...");
+
+    try {
+      const category = $("category").value;
+      const imageFile = $("image").files[0];
+      const videoFile = $("video").files[0];
+
+      const isVideo =
+        category === "Long Video" ||
+        category === "Short Video";
+
+      let imageUrl = currentImage;
+      let videoUrl = currentVideo;
+
+      // Upload only the relevant type of file.
+      if (isVideo) {
+        if (imageFile) {
+          throw new Error(
+            "For video categories, select a video instead of an image."
+          );
+        }
+
+        if (videoFile) {
+          videoUrl = await uploadVideo(videoFile);
+        }
+
+        if (!videoUrl) {
+          throw new Error("Please select a video for this project.");
+        }
+
+        imageUrl = null;
+
+      } else {
+        if (videoFile) {
+          throw new Error(
+            "For design categories, select an image instead of a video."
+          );
+        }
+
+        if (imageFile) {
+          imageUrl = await uploadImage(imageFile);
+        }
+
+        if (!imageUrl) {
+          throw new Error("Please select an image for this project.");
+        }
+
+        videoUrl = null;
+      }
+
+      const project = {
+        title: $("title").value.trim(),
+        description: $("description").value.trim(),
+        category: category,
+        image_url: imageUrl,
+        video_url: videoUrl,
+        published: $("published").checked
+      };
+
+      const result = editingId
+        ? await db
+            .from("portfolio_projects")
+            .update(project)
+            .eq("id", editingId)
+        : await db
+            .from("portfolio_projects")
+            .insert(project);
+
+      if (result.error) throw result.error;
+
+      message("formMessage", "Project saved successfully!");
+
+      resetForm();
+      await loadProjects();
+
+    } catch (error) {
+      message("formMessage", "Error: " + error.message);
+
+    } finally {
+      $("saveBtn").disabled = false;
+    }
+  });
+
+  // DELETE PROJECT
+  async function deleteProject(id) {
+    if (!confirm("Are you sure you want to delete this project?")) {
+      return;
+    }
+
+    const { error } = await db
+      .from("portfolio_projects")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    await loadProjects();
+  }
+
+  // PRESENCE CLEANUP
+  window.addEventListener("pagehide", () => {
+    if (heartbeatTimer) setPresence(false);
+  });
+
+  db.auth.onAuthStateChange(() => {
+    setTimeout(checkAdmin, 0);
+  });
+
+  checkAdmin();
+
+</script>
+</body>
+</html>

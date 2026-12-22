@@ -1,0 +1,56 @@
+GARV ONLINE/OFFLINE STATUS — ONE-TIME SUPABASE SETUP
+
+1. Open your Supabase project: https://supabase.com/dashboard/project/hvahkshntxdqxwohbkvc
+2. Open SQL Editor → New query.
+3. Paste and run this SQL:
+
+create table if not exists public.portfolio_presence (
+  id text primary key,
+  is_online boolean not null default false,
+  last_seen timestamptz not null default now()
+);
+
+alter table public.portfolio_presence enable row level security;
+
+grant select on public.portfolio_presence to anon, authenticated;
+grant insert, update on public.portfolio_presence to authenticated;
+
+drop policy if exists "Public can read portfolio presence" on public.portfolio_presence;
+create policy "Public can read portfolio presence"
+on public.portfolio_presence for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "Portfolio admins can insert presence" on public.portfolio_presence;
+create policy "Portfolio admins can insert presence"
+on public.portfolio_presence for insert
+to authenticated
+with check (public.is_portfolio_admin());
+
+drop policy if exists "Portfolio admins can update presence" on public.portfolio_presence;
+create policy "Portfolio admins can update presence"
+on public.portfolio_presence for update
+to authenticated
+using (public.is_portfolio_admin())
+with check (public.is_portfolio_admin());
+
+insert into public.portfolio_presence (id, is_online, last_seen)
+values ('garv', false, now())
+on conflict (id) do nothing;
+
+4. Upload/replace these files in your GitHub website repository:
+   - index.html
+   - styles.css
+   - portfolio.js
+   - admin.html
+   Keep hire.html and graphic-design.html as they are.
+
+HOW IT WORKS
+- Log in to admin.html: the dot turns green.
+- Admin activity is refreshed every 30 seconds.
+- After 5 minutes without activity (or when the admin page is hidden), the status turns offline.
+- Log out: it marks the status offline immediately.
+- If the browser closes unexpectedly, the public page treats the old heartbeat as offline after 5 minutes.
+
+IMPORTANT
+This uses your existing Supabase project and admin check. The public page only reads the status; only accounts approved by is_portfolio_admin() can write it.

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Ishaan for graphic design and video editing projects.">
+
+  <title>Hire Ishaan — Let's Work Together</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Hire page spacing */
+    .page-hero {
+      padding-top: 40px !important;
+      margin-top: 0 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar" id="top">
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html">
+      ISHAAN
+      <span
+        class="presence-dot is-offline"
+        id="presence-dot"
+        role="img"
+        aria-label="Offline"
+        title="Offline">
+      </span>
+    </a>
+
+    <button
+      class="menu-btn"
+      id="menuBtn"
+      aria-label="Open navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#live-portfolio">Selected work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <a class="nav-cta" href="contact.html">
+      Contact me ↗
+    </a>
+
+  </div>
+</header>
+
+
+<main>
+
+  <section class="page-hero">
+
+    <div class="wrap">
+
+      <div class="kicker">
+        LET'S CREATE SOMETHING
+      </div>
+
+      <h1 class="page-title">
+        Have an idea?<br>
+        <em>Let's work together.</em>
+      </h1>
+
+      <p class="page-copy">
+        I'm open to creative opportunities, freelance projects and
+        collaborations. Tell me a little about what you have in mind
+        and I'll get back to you.
+      </p>
+
+      <a
+        class="button primary"
+        href="mailto:ishaanedits11@gmail.com?subject=Project%20Enquiry">
+        Email me about your project ↗
+      </a>
+
+
+      <!-- HIRE OPTIONS -->
+
+      <div class="hire-panel">
+
+        <div class="hire-option">
+
+          <h3>Graphic Design</h3>
+
+          <p>
+            Posters, thumbnails, promotional graphics, layouts
+            and creative visual designs.
+          </p>
+
+          <a href="graphci.design.html">
+            View graphic design work ↗
+          </a>
+
+        </div>
+
+
+        <div class="hire-option">
+
+          <h3>Video Editing</h3>
+
+          <p>
+            Cinematic video edits, YouTube videos, Shorts,
+            Reels and engaging visual storytelling.
+          </p>
+
+          <a href="video.editing.html">
+            View video editing work ↗
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <a class="back-link" href="index.html">
+        ← Back to homepage
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="wrap footer-row">
+
+    <span>© <span id="year"></span> ISHAAN</span>
+
+    <span>MADE WITH CURIOSITY & CARE</span>
+
+    <a href="#top">BACK TO TOP ↑</a>
+
+  </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="portfolio.js"></script>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>

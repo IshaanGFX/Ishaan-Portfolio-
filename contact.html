@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Ishaan about graphic design, branding and creative projects.">
+  <meta name="theme-color" content="#08090b">
+  <title>Contact Ishaan — Let's Create Something Great</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">ISHAAN<span class="presence-dot is-offline" id="presence-dot" role="img" aria-label="Offline" title="Offline"></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#toolkit">Toolkit</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="nav-cta" href="contact.html">Contact me ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hire-contact contact-page">
+    <div class="wrap">
+      <div class="contact-page-grid">
+        <div class="hire-contact-info">
+          <span class="hire-contact-tag">CONTACT</span>
+          <h2 class="contact-page-title">Let's create<br><em>something great.</em></h2>
+          <p class="hire-contact-description">
+            Have a project in mind? Looking for a designer who understands
+            your vision? Let's talk. I'm currently open to creative
+            opportunities and freelance projects.
+          </p>
+
+          <div class="hire-contact-details">
+            <div class="hire-detail">
+              <span class="hire-detail-icon"><i class="fa-regular fa-envelope"></i></span>
+              <div><small>Email</small><a href="mailto:ishaanedits11@gmail.com">ishaanedits11@gmail.com</a></div>
+            </div>
+            <div class="hire-detail">
+              <span class="hire-detail-icon"><i class="fa-regular fa-clock"></i></span>
+              <div><small>Response time</small><p>Usually within 24 hours</p></div>
+            </div>
+          </div>
+
+          <div class="hire-social-links">
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://behance.net/" target="_blank" rel="noopener noreferrer" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <form class="hire-contact-form" id="contactForm">
+          <div class="hire-form-heading">
+            <span>01 — YOUR DETAILS</span>
+            <h3>Tell me about your project.</h3>
+          </div>
+          <div class="hire-form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required minlength="2">
+          </div>
+          <div class="hire-form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="hire-form-group">
+            <label for="project">Project type</label>
+            <input type="text" id="project" name="project" placeholder="Logo design, poster, social media..." required>
+          </div>
+          <div class="hire-form-group">
+            <label for="message">Tell me about your project</label>
+            <textarea id="message" name="message" placeholder="Share your ideas, goals, timeline..." required minlength="10"></textarea>
+          </div>
+          <button type="submit" class="hire-submit-btn" id="submitBtn">Send Message <span>↗</span></button>
+          <p class="hire-form-note">I'll get back to you as soon as possible.</p>
+          <p class="hire-form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> ISHAAN</span>
+    <span>MADE WITH CURIOSITY &amp; CARE</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="portfolio.js"></script>
+</body>
+</html>
