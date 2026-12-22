@@ -1387,6 +1387,338 @@ html {
     font-size: 15px;
     margin: 20px 30px 20px 0;
 }
+/* =========================================
+   FINAL RESPONSIVE FIX
+   Monitor • Laptop • Tablet • Mobile
+   Add this at the VERY BOTTOM of styles.css
+========================================= */
 
+/* Prevent unwanted horizontal scrolling */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.wrap {
+    width: min(100% - 48px, 1250px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Make grids adapt to available space */
+.service-grid,
+.live-grid,
+.toolkit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-grid,
+.contact-page-grid,
+.hire-contact-grid {
+    min-width: 0;
+}
+
+.service-card,
+.tool-card,
+.live-card,
+.hire-contact-form {
+    min-width: 0;
+}
+
+/* HERO */
+.hero {
+    min-height: min(650px, calc(100svh - 76px));
+    padding: clamp(65px, 9vw, 120px) 0;
+}
+
+.hero-content {
+    min-width: 0;
+    max-width: 850px;
+}
+
+.hero-headline {
+    font-size: clamp(36px, 5.2vw, 66px);
+    overflow-wrap: break-word;
+}
+
+.hero-main,
+.hero-outline {
+    max-width: 100%;
+}
+
+.hero-copy {
+    max-width: 680px;
+    font-size: clamp(15px, 1.4vw, 23px);
+}
+
+.hero-actions {
+    flex-wrap: wrap;
+}
+
+/* SECTION SPACING */
+section {
+    padding-top: clamp(55px, 7vw, 92px);
+    padding-bottom: clamp(55px, 7vw, 92px);
+}
+
+.section-head {
+    flex-wrap: wrap;
+}
+
+.section-intro {
+    max-width: 100%;
+}
+
+/* PROJECT IMAGES */
+#live-projects .live-card img {
+    width: 100%;
+    height: auto;
+}
+
+/* CONTACT */
+.contact-row {
+    flex-wrap: wrap;
+}
+
+.contact-details {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.email-link {
+    overflow-wrap: anywhere;
+}
+
+.hire-contact-form {
+    width: 100%;
+}
+
+.hire-form-group input,
+.hire-form-group textarea {
+    max-width: 100%;
+}
+
+/* LARGE MONITORS */
+@media (min-width: 1500px) {
+    .wrap {
+        max-width: 1350px;
+    }
+
+    .hero-headline {
+        font-size: clamp(66px, 5vw, 82px);
+    }
+}
+
+/* LAPTOPS AND SMALL DESKTOPS */
+@media (max-width: 1100px) {
+    .wrap {
+        width: calc(100% - 60px);
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+
+    .hire-contact-grid,
+    .contact-page-grid {
+        gap: 40px;
+    }
+
+    .toolkit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TABLETS */
+@media (max-width: 800px) {
+    .wrap {
+        width: calc(100% - 44px);
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .hero-headline {
+        font-size: clamp(38px, 7vw, 56px);
+    }
+
+    .hero-main,
+    .hero-outline {
+        white-space: normal;
+    }
+
+    .hero-copy {
+        font-size: 17px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .live-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-page-grid,
+    .hire-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-art-frame {
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* PHONES */
+@media (max-width: 620px) {
+    .wrap {
+        width: calc(100% - 36px);
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav-links {
+        max-width: 100%;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 60px 0 45px;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        padding: 9px 15px;
+    }
+
+    .hero-headline {
+        font-size: clamp(32px, 9vw, 48px);
+        line-height: 1.08;
+    }
+
+    .hero-copy {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        gap: 12px;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .featured-art-frame {
+        width: 100%;
+        height: 300px;
+    }
+
+    .service-grid,
+    .live-grid,
+    .toolkit-grid,
+    .hire-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-grid {
+        gap: 25px;
+    }
+
+    .about-text {
+        padding-left: 0;
+    }
+
+    .facts {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .live-card img {
+        height: auto;
+    }
+
+    .thumbnail-item {
+        width: 180px;
+        height: 115px;
+    }
+
+    .flow-line,
+    .ribbon-section .flow-line {
+        height: 135px;
+    }
+
+    .contact-row {
+        display: block;
+    }
+
+    .contact-details {
+        align-items: flex-start;
+        margin-top: 25px;
+    }
+
+    .social-links,
+    .hire-social-links {
+        flex-wrap: wrap;
+    }
+
+    .hire-contact-form {
+        padding: 22px 16px;
+    }
+
+    .contact-page {
+        padding: 55px 0;
+    }
+
+    .contact-page-title {
+        font-size: clamp(34px, 9vw, 42px);
+    }
+
+    .footer-row {
+        flex-direction: column;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+    .wrap {
+        width: calc(100% - 28px);
+    }
+
+    .hero-headline {
+        font-size: 32px;
+    }
+
+    .hero-actions .button {
+        padding: 13px 14px;
+        font-size: 10px;
+    }
+
+    .about-title-row h2 {
+        font-size: 20px;
+    }
+
+    .thumbnail-item {
+        width: 150px;
+        height: 100px;
+    }
+}
 
  
